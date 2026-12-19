@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>המשחקים שלי</title>
+<meta name="theme-color" content="#2a0838">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +28,10 @@ h1{font-size:clamp(40px,11vw,58px);line-height:1.05;margin:0;text-align:center;c
 .card p{margin:4px 0 0;font-size:16px;line-height:1.35}
 .soon{--c:#ffffff40;background:#ffffff12;color:var(--soft);box-shadow:none;border-style:dashed;pointer-events:none}
 .soon .icon{background:#ffffff1a}
+.install{display:flex;align-items:center;justify-content:center;gap:10px;margin:28px auto 0;min-height:60px;padding:0 28px;border:0;border-radius:999px;font:inherit;font-size:21px;font-weight:700;color:var(--cardInk);background:var(--gold);box-shadow:0 6px 0 #d99a00;cursor:pointer}
+.install:active{transform:translateY(4px);box-shadow:0 2px 0 #d99a00}
+.install svg{width:26px;height:26px}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -32,6 +40,7 @@ h1{font-size:clamp(40px,11vw,58px);line-height:1.05;margin:0;text-align:center;c
   <h1>המשחקים שלי</h1>
   <p class="sub">בוחרים משחק ועולים לבמה!</p>
   <div class="grid" id="grid"></div>
+  <button class="install" id="install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#5a1263" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>התקנה כאפליקציה</button>
 </main>
 <script>
 {
@@ -44,9 +53,17 @@ const ICONS={
   star:'<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#fff"/></svg>'
 };
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* install as an app */
+let deferred=null;const ib=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.hidden=false});
+ib.onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;ib.hidden=true};
+addEventListener('appinstalled',()=>{ib.hidden=true});
 document.getElementById('grid').innerHTML=GAMES.map(g=>`<a class="card" href="${esc(g.dir)}/" style="--c:${esc(g.color)}"><span class="icon">${ICONS[g.icon]||ICONS.star}</span><span><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p></span></a>`).join('')
  +`<div class="card soon"><span class="icon">${ICONS.star}</span><span><h2>בקרוב…</h2><p>עוד משחקים בדרך</p></span></div>`;
 }
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
