@@ -3,419 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>כוכבת המילים</title>
+<title>המשחקים שלי</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#2a0838;--pink:#ff5fa2;--hot:#e8247c;--lil:#c59bff;--gold:#ffd23f;--mint:#5fe0b5;--peach:#ff9f6b;--ink:#fff;--soft:#f3dcff;--card:#fff;--cardInk:#5a1263}
+:root{color-scheme:dark;--bg:#2a0838;--pink:#ff5fa2;--hot:#e8247c;--lil:#c59bff;--gold:#ffd23f;--mint:#5fe0b5;--peach:#ff9f6b;--soft:#f3dcff;--cardInk:#5a1263}
 *{box-sizing:border-box;min-width:0}
-html,body{min-height:100%}
-body{margin:0;color:var(--ink);font:17px/1.5 Fredoka,"Varela Round","Arial Hebrew",system-ui,sans-serif;overflow-x:clip;
-background:radial-gradient(ellipse 70% 40% at 50% 42%,#ff5fa238,transparent 70%),conic-gradient(from 138deg at 8% -4%,transparent 0 6deg,#ffd23f26 6deg 24deg,transparent 24deg),conic-gradient(from 198deg at 92% -4%,transparent 0 6deg,#c59bff30 6deg 24deg,transparent 24deg),var(--bg);background-attachment:fixed}
-button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
-button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
-main{max-width:620px;margin:0 auto;padding:14px 16px 28px;min-height:100svh;display:flex;flex-direction:column}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;min-height:100svh;color:#fff;font:17px/1.5 Fredoka,"Varela Round","Arial Hebrew",system-ui,sans-serif;overflow-x:clip;
+background:radial-gradient(ellipse 70% 40% at 50% 30%,#ff5fa238,transparent 70%),conic-gradient(from 138deg at 8% -4%,transparent 0 6deg,#ffd23f26 6deg 24deg,transparent 24deg),conic-gradient(from 198deg at 92% -4%,transparent 0 6deg,#c59bff30 6deg 24deg,transparent 24deg),var(--bg);background-attachment:fixed}
+main{max-width:760px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:clamp(40px,11vw,58px);line-height:1.05;margin:0;text-align:center;color:var(--gold);text-shadow:0 3px 0 var(--hot),0 0 24px #ff5fa288}
+.sub{text-align:center;color:var(--soft);font-size:19px;margin:8px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{--c:var(--pink);display:flex;gap:16px;align-items:center;padding:18px;border-radius:28px;background:#fff;color:var(--cardInk);text-decoration:none;border:4px solid var(--c);box-shadow:0 7px 0 var(--c);transition:transform .12s}
+.card:active{transform:translateY(4px);box-shadow:0 3px 0 var(--c)}
+.card:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+.icon{flex:none;width:76px;height:76px;border-radius:22px;background:var(--c);display:grid;place-items:center}
+.icon svg{width:48px;height:48px}
+.card h2{margin:0;font-size:26px;line-height:1.1}
+.card p{margin:4px 0 0;font-size:16px;line-height:1.35}
+.soon{--c:#ffffff40;background:#ffffff12;color:var(--soft);box-shadow:none;border-style:dashed;pointer-events:none}
+.soon .icon{background:#ffffff1a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-
-<style>
-.girlbox{position:relative;display:block;overflow:hidden}
-.girlbox svg{display:block;width:100%;height:100%}
-#dancer,.dancer{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.armR{transform-box:fill-box;transform-origin:0% 100%;animation:wave 1.2s ease-in-out infinite}
-@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
-.dance #dancer{animation:jump 1s ease-in-out}
-@keyframes jump{0%{transform:none}22%{transform:translateY(-26px) rotate(-9deg)}48%{transform:translateY(0) scaleX(-1)}72%{transform:translateY(-16px) scaleX(-1) rotate(9deg)}100%{transform:none}}
-.oops #dancer{animation:tilt .6s ease-in-out}
-@keyframes tilt{0%,100%{transform:none}30%{transform:rotate(-7deg)}65%{transform:rotate(5deg)}}
-#start{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:8px}
-h1{font-size:clamp(38px,10vw,54px);line-height:1.05;margin:4px 0 0;font-weight:700;color:var(--gold);text-shadow:0 3px 0 var(--hot),0 0 24px #ff5fa288}
-.sub{margin:0;color:var(--soft);font-size:18px;max-width:30ch}
-#start .girlbox{height:clamp(190px,34svh,290px);width:100%}
-.namebox{display:flex;flex-direction:column;gap:6px;width:min(100%,340px);font-weight:600}
-.namebox input{font:inherit;font-size:20px;padding:12px 16px;border-radius:18px;border:3px solid var(--lil);background:#ffffff14;color:#fff;text-align:center}
-.namebox input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#f3dcffaa}
-.namebox select{font:inherit;font-size:19px;padding:12px 16px;border-radius:18px;border:3px solid var(--lil);background:#3d0f4f;color:#fff;text-align:center}
-.linkish{background:none;color:var(--soft);font-weight:600;font-size:16px;padding:10px;text-decoration:underline}
-.rowlinks{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.warn{background:var(--gold);color:var(--cardInk);font-weight:600;font-size:16px;padding:10px 14px;border-radius:16px;max-width:340px;margin:0}
-#edit{flex:1;display:flex;flex-direction:column;gap:12px;align-items:center}
-#edit h2{margin:6px 0 0;font-size:34px;line-height:1.05;color:var(--gold);text-shadow:0 3px 0 var(--hot)}
-.field{display:flex;flex-direction:column;gap:6px;width:100%;font-weight:600}
-.field input,.field textarea{font:inherit;font-size:18px;padding:12px 14px;border-radius:18px;border:3px solid var(--lil);background:#ffffff14;color:#fff}
-.field textarea{min-height:260px;line-height:1.6;resize:vertical}
-.field small{font-weight:400;color:var(--soft);font-size:15px}
-#parseMsg{width:100%;margin:0;font-size:16px;color:var(--soft)}
-#parseMsg b{color:var(--gold)}
-#shareBox{width:100%;font:inherit;font-size:14px;padding:10px;border-radius:12px;border:2px solid var(--lil);background:#ffffff14;color:#fff;direction:ltr}
-select:focus-visible,textarea:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
-.big{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,340px);min-height:62px;border-radius:999px;font-size:22px;font-weight:700;color:#fff;background:var(--pink);box-shadow:0 6px 0 var(--hot);transition:transform .1s}
-.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--hot)}
-.big.alt{background:#ffffff1a;box-shadow:0 6px 0 #ffffff26;border:3px solid var(--lil)}
-.tip{font-size:14px;color:#f3dcffbb;margin:4px 0 0}
-</style>
-<section id="start">
-  <h1>כוכבת המילים</h1>
-  <p class="sub">שומעים מילה באנגלית, בוחרים מה היא אומרת בעברית, ועולים לבמה!</p>
-  <div class="girlbox" id="girlStart"></div>
-  <label class="namebox">איך קוראים לך?
-    <input id="nm" maxlength="14" placeholder="השם שלך" autocomplete="off">
-  </label>
-  <label class="namebox">איזו רשימה?
-    <select id="listSel"></select>
-  </label>
-  <p class="warn" id="listMsg" hidden></p>
-  <button class="big" id="go10">הופעה קצרה · 10 מילים</button>
-  <button class="big alt" id="goAll">הופעה גדולה · כל המילים</button>
-  <div class="rowlinks"><button class="linkish" id="manage">רשימות מילים</button><a class="linkish" href="../">לכל המשחקים</a></div>
-  <p class="tip" id="volTip">כדאי להגביר את הקול בטלפון</p>
-  <p class="tip" id="noVoice" hidden style="background:#ffd23f;color:#5a1263;font-weight:600;font-size:16px;padding:10px 14px;border-radius:16px;max-width:340px">הדפדפן הזה לא מקריא, אז המילה באנגלית תופיע כתובה. כדי לשמוע את המילים, פתחו את הקובץ בכרום או בספארי.</p>
-</section>
-
-<section id="edit" hidden>
-  <h2>רשימות מילים</h2>
-  <label class="field">שם הרשימה
-    <input id="lname" maxlength="40" placeholder="למשל: הכתבה 3" autocomplete="off">
-  </label>
-  <label class="field">המילים
-    <small>מילה אחת בכל שורה: אנגלית, מקף, ואז עברית. אפשר להדביק רשימה שלמה.</small>
-    <textarea id="ltext" dir="auto" spellcheck="false" placeholder="elephant - פיל&#10;pen - עט&#10;pencil case - קלמר"></textarea>
-  </label>
-  <p id="parseMsg"></p>
-  <button class="big" id="lsave">שמירה ומשחק</button>
-  <button class="big alt" id="lnew">רשימה חדשה וריקה</button>
-  <button class="big alt" id="lshare">קישור לרשימה, למכשיר אחר</button>
-  <input id="shareBox" readonly hidden>
-  <button class="big alt" id="ldel" hidden>מחיקת הרשימה</button>
-  <button class="linkish" id="lback">חזרה בלי לשמור</button>
-</section>
-
-<style>
-#game{flex:1;display:flex;flex-direction:column;gap:12px}
-.top{display:flex;align-items:center;gap:10px}
-.pill{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#ffffff1a;font-weight:700;font-size:20px;flex:none}
-.pill svg{width:24px;height:24px}
-.track{flex:1;height:18px;border-radius:999px;background:#ffffff1f;position:relative;overflow:visible}
-.fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--lil),var(--pink));transition:width .5s}
-.count{font-weight:600;color:var(--soft);flex:none;font-size:16px;direction:ltr}
-.stage{position:relative;height:clamp(200px,36svh,300px);border-radius:28px;background:radial-gradient(ellipse 55% 16% at 50% 92%,#ff5fa266,transparent 70%),#ffffff0a;overflow:hidden}
-.stage .girlbox{position:absolute;inset:14px 0 6px}
-.bub{position:absolute;top:12px;inset-inline-start:12px;max-width:62%;background:#fff;color:var(--cardInk);font-weight:700;font-size:19px;line-height:1.25;padding:10px 14px;border-radius:20px 20px 20px 4px;box-shadow:0 4px 0 #00000033;opacity:0;transform:scale(.6);transition:.25s}
-.bub.on{opacity:1;transform:none}
-.badge{position:absolute;top:12px;inset-inline-end:12px;background:var(--gold);color:#5a1263;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px}
-#fx{position:absolute;inset:0;pointer-events:none}
-.play{position:absolute;bottom:14px;inset-inline-end:14px;width:84px;height:84px;border-radius:50%;background:var(--gold);box-shadow:0 6px 0 #d99a00,0 0 0 6px #ffd23f44;display:grid;place-items:center;z-index:2;animation:pulse 1.8s ease-in-out infinite}
-.play svg{width:46px;height:46px}
-.play:active{transform:translateY(4px);box-shadow:0 2px 0 #d99a00}
-@keyframes pulse{50%{box-shadow:0 6px 0 #d99a00,0 0 0 14px #ffd23f22}}
-.note{position:absolute;bottom:18%;font-size:30px;font-weight:700;animation:float 1.6s ease-out forwards}
-@keyframes float{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-190px) rotate(var(--r)) scale(1.2);opacity:0}}
-.listen{display:flex;gap:10px;align-items:stretch}
-.listen .big{width:auto;flex:1;font-size:21px}
-.listen .big svg{width:30px;height:30px}
-.small{min-height:62px;padding:0 16px;border-radius:20px;font-weight:600;font-size:17px;color:#fff;background:#ffffff1a;border:2px solid #ffffff33}
-#hint{align-self:center;direction:ltr;font-size:34px;font-weight:700;color:var(--gold);letter-spacing:.5px;min-height:0}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.opt{--c:var(--pink);min-height:80px;padding:8px 10px;border-radius:24px;background:var(--card);color:var(--cardInk);font-size:clamp(22px,6vw,28px);font-weight:700;line-height:1.15;border:4px solid var(--c);box-shadow:0 6px 0 var(--c);transition:transform .12s,opacity .3s}
-.opt:nth-child(2){--c:var(--lil)}.opt:nth-child(3){--c:var(--peach)}.opt:nth-child(4){--c:var(--mint)}
-.opt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--c)}
-.opt.right{background:var(--gold);--c:#ffb000;transform:scale(1.06);animation:pop .5s}
-.opt.wrong{opacity:.35;animation:shake .4s}
-@keyframes pop{50%{transform:scale(1.14)}}
-@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-</style>
-<section id="game" hidden>
-  <div class="top">
-    <span class="pill"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#ffd23f"/></svg><span id="stars">0</span></span>
-    <div class="track"><div class="fill" id="fill"></div></div>
-    <span class="count" id="count">0/10</span>
-  </div>
-  <div class="stage" id="stage">
-    <div class="girlbox" id="girlGame"></div>
-    <div class="bub" id="bub"></div>
-    <span class="badge" id="badge" hidden>חוזרות על מילה</span>
-    <div id="fx"></div>
-    <button class="play" id="play" aria-label="השמעת המילה"><svg viewBox="0 0 24 24" fill="none" stroke="#5a1263" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#5a1263"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
-  </div>
-  <div class="listen">
-    <button class="big" id="say"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>שמעי את המילה</button>
-    <button class="small" id="slow">לאט</button>
-    <button class="small" id="hintBtn">רמז</button>
-  </div>
-  <div id="hint" hidden></div>
-  <div class="opts" id="opts"></div>
-</section>
-
-<style>
-#end{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-top:6px}
-.cert{width:100%;background:#fff;color:var(--cardInk);border-radius:30px;padding:20px 18px 22px;border:5px solid var(--gold);box-shadow:0 8px 0 var(--hot);position:relative}
-.cert h2{margin:0;font-size:clamp(30px,8vw,42px);line-height:1.05;color:var(--hot)}
-.cert .who{font-size:22px;font-weight:600;margin:6px 0 0}
-.trophy{height:130px;margin:6px auto 0;display:block}
-.starrow{display:flex;justify-content:center;align-items:center;gap:8px;font-size:30px;font-weight:700;margin-top:4px}
-.starrow svg{width:38px;height:38px}
-.practice{width:100%;text-align:start;background:#ffffff14;border-radius:22px;padding:12px 16px}
-.practice h3{margin:0 0 6px;font-size:19px;color:var(--gold)}
-.practice ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px 14px}
-.practice li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ffffff33;padding:3px 0}
-.practice b{direction:ltr;color:#fff}
-</style>
-<section id="end" hidden>
-  <div class="cert">
-    <svg class="trophy" viewBox="0 0 120 130"><path d="M30 10h60v28a30 30 0 01-60 0z" fill="#ffd23f"/><path d="M30 18H14v8a18 18 0 0018 18M90 18h16v8a18 18 0 01-18 18" fill="none" stroke="#ffb000" stroke-width="7"/><rect x="53" y="66" width="14" height="26" fill="#ffb000"/><rect x="34" y="92" width="52" height="14" rx="4" fill="#ff5fa2"/><rect x="26" y="106" width="68" height="14" rx="5" fill="#e8247c"/><path d="M60 20l4.5 9.5 10.4 1.2-7.7 7 2.2 10.3L60 43l-9.4 5 2.2-10.3-7.7-7 10.4-1.2z" fill="#fff"/></svg>
-    <h2 id="endTitle">הופעה מושלמת!</h2>
-    <p class="who" id="endWho"></p>
-    <div class="starrow"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#ffd23f" stroke="#ffb000"/></svg><span id="endStars"></span></div>
-  </div>
-  <div class="practice" id="practice" hidden>
-    <h3>מילים שכדאי לשיר עוד פעם</h3>
-    <ul id="missList"></ul>
-  </div>
-  <button class="big" id="again">עוד הופעה!</button>
-  <button class="big alt" id="redo" hidden>לתרגל רק את המילים האלה</button>
-  <button class="big alt" id="home">לתפריט</button>
-</section>
-
+  <h1>המשחקים שלי</h1>
+  <p class="sub">בוחרים משחק ועולים לבמה!</p>
+  <div class="grid" id="grid"></div>
 </main>
-
-<template id="girlTpl">
-<svg viewBox="0 0 200 240" aria-hidden="true">
- <ellipse cx="100" cy="230" rx="64" ry="8" fill="#000" opacity=".28"/>
- <g id="dancer">
-  <path d="M128 34c22-6 34 14 26 38-4 12-14 18-20 14 8-12 8-30-6-38z" fill="#7a3d1e"/>
-  <circle cx="131" cy="34" r="7" fill="#ff5fa2"/><path d="M124 28l-8-8v14zM138 28l8-8v14z" fill="#ff5fa2"/>
-  <rect x="85" y="168" width="11" height="52" rx="5.5" fill="#ffd2b8"/>
-  <rect x="104" y="168" width="11" height="52" rx="5.5" fill="#ffd2b8"/>
-  <ellipse cx="88" cy="222" rx="12" ry="6.5" fill="#e8247c"/><ellipse cx="112" cy="222" rx="12" ry="6.5" fill="#e8247c"/>
-  <path d="M84 98h32l26 76H58z" fill="#ff5fa2"/>
-  <path d="M58 174q7-9 14 0t14 0 14 0 14 0 14 0 14 0" fill="#ffd23f"/>
-  <path d="M84 98h32l6 22H78z" fill="#e8247c"/>
-  <circle cx="90" cy="140" r="2.6" fill="#fff"/><circle cx="108" cy="150" r="2.6" fill="#fff"/><circle cx="100" cy="128" r="2.2" fill="#ffd23f"/><circle cx="118" cy="135" r="2.2" fill="#fff"/><circle cx="80" cy="160" r="2.2" fill="#ffd23f"/>
-  <path d="M86 104q-18 2-20-26" stroke="#ffd2b8" stroke-width="10" fill="none" stroke-linecap="round"/>
-  <rect x="58" y="62" width="8" height="22" rx="3" fill="#8b8b9e" transform="rotate(-20 62 72)"/>
-  <circle cx="66" cy="58" r="9" fill="#cfd0de" stroke="#8b8b9e" stroke-width="2"/>
-  <g class="armR"><path d="M114 104q20-4 34-24" stroke="#ffd2b8" stroke-width="10" fill="none" stroke-linecap="round"/></g>
-  <circle cx="100" cy="64" r="29" fill="#ffd2b8"/>
-  <path d="M70 66c-2-26 14-38 30-38s34 10 30 36c-6-12-14-18-22-20-8 6-24 10-38 22z" fill="#7a3d1e"/>
-  <ellipse cx="90" cy="68" rx="3.6" ry="4.6" fill="#3a1630"/><ellipse cx="111" cy="68" rx="3.6" ry="4.6" fill="#3a1630"/>
-  <circle cx="91.2" cy="66.4" r="1.3" fill="#fff"/><circle cx="112.2" cy="66.4" r="1.3" fill="#fff"/>
-  <ellipse cx="83" cy="78" rx="5" ry="3" fill="#ff8fb8" opacity=".75"/><ellipse cx="118" cy="78" rx="5" ry="3" fill="#ff8fb8" opacity=".75"/>
-  <ellipse cx="100.5" cy="81" rx="5" ry="6" fill="#c2185b"/><ellipse cx="100.5" cy="84" rx="3" ry="2" fill="#ff8fb8"/>
- </g>
-</svg>
-</template>
-
-<script src="words.js"></script>
 <script>
 {
-let W=[];
-const $=id=>document.getElementById(id);
-const rnd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const pickOne=a=>a[Math.random()*a.length|0];
-
-/* character */
-const tpl=$('girlTpl').innerHTML;
-$('girlStart').innerHTML=tpl.replace('id="dancer"','class="dancer"');
-$('girlGame').innerHTML=tpl;
-
-/* state */
-let S={screen:'start',name:'',queue:[],total:0,done:[],stars:0,missed:[],requeued:[],streak:0,tries:0,opts:[],last:[]};
-let locked=false;
-try{$('nm').value=localStorage.getItem('ws-name')||''}catch(e){}
-
-/* voice */
-const hasTTS='speechSynthesis' in window;
-let voice=null;
-function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));voice=vs.find(v=>/samantha|female|zira|aria|jenny|google us english/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){}}
-if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t,rate){if(!hasTTS)return;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.resume();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate||.8;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
-
-/* sounds */
-let ac=null;
-function tone(f,t0,d,type,g){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+t0;o.type=type||'triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.14,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
-const yay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.22));
-const fanfare=()=>[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,i*.12,.3));
-const soft=()=>{tone(392,0,.2,'sine',.09);tone(349,.16,.3,'sine',.09)};
-
-/* helpers */
-const nm=()=>S.name?', '+S.name:'';
-const PRAISE=["כל הכבוד{n}!","מדהים{n}!","וואו, את כוכבת!","בדיוק{n}!","איזו אלופה!","נהדר{n}! הקהל מריע","בול! איזו שמיעה","מעולה{n}!","את שרה את זה מושלם!","יש! עוד צעד ריקוד"];
-const AFTER=["יופי שלא ויתרת{n}!","הנה, הצלחת!","ככה לומדים! כל הכבוד"];
-const OOPS=["כמעט! נקשיב עוד פעם","לא נורא, נסי שוב","טעויות עוזרות ללמוד. עוד ניסיון!","את קרובה! עוד פעם"];
-const STREAK={3:"שלוש ברצף! הקהל מוחא כפיים",5:"חמש ברצף! ריקוד ניצחון!",8:"שמונה ברצף! את סופרסטאר!",12:"שתים עשרה ברצף! הופעה של אלופות!"};
-function bubble(t){const b=$('bub');b.classList.remove('on');void b.offsetWidth;b.textContent=t.replace('{n}',nm());b.classList.add('on')}
-function anim(cls){const s=$('stage');s.classList.remove('dance','oops');void s.offsetWidth;s.classList.add(cls)}
-function burst(n,box){box=box||$('fx');const cs=['#ffd23f','#ff5fa2','#c59bff','#5fe0b5','#fff','#ff9f6b'];for(let i=0;i<n;i++){const s=document.createElement('span');s.className='note';s.textContent=pickOne(['♪','♫','★','✦','♪']);s.style.left=(8+Math.random()*84)+'%';s.style.color=pickOne(cs);s.style.animationDelay=(Math.random()*.4)+'s';s.style.setProperty('--r',(Math.random()*80-40)+'deg');box.appendChild(s);setTimeout(()=>s.remove(),2200)}}
-function show(id){for(const k of['start','edit','game','end'])$(k).hidden=k!==id;S.screen=id;scrollTo(0,0)}
-
-/* game */
-function begin(list){
-  if(hasTTS){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
-  S.name=$('nm').value.trim();try{localStorage.setItem('ws-name',S.name)}catch(e){}
-  S.queue=list;S.total=list.length;S.done=[];S.stars=0;S.missed=[];S.requeued=[];S.streak=0;S.last=list.slice();
-  show('game');ask(true);
-}
-function ask(fresh){
-  if(!S.queue.length)return finish();
-  const cur=S.queue[0];
-  if(fresh){S.tries=0;const others=rnd(W.map((_,i)=>i).filter(i=>i!==cur&&W[i][1]!==W[cur][1])).slice(0,3);S.opts=rnd([cur,...others])}
-  locked=false;
-  $('badge').hidden=!S.done.includes(cur);
-  $('hint').hidden=hasTTS&&S.tries<2;$('hint').textContent=W[cur][0];
-  const box=$('opts');box.innerHTML='';
-  S.opts.forEach(i=>{const b=document.createElement('button');b.className='opt';b.textContent=W[i][1];b.onclick=()=>pick(i,b);box.appendChild(b)});
-  progress();
-  setTimeout(()=>say(W[cur][0]),fresh?450:150);
-}
-function progress(){$('stars').textContent=S.stars;$('count').textContent=S.done.length+'/'+S.total;$('fill').style.width=(S.done.length/S.total*100)+'%'}
-function pick(i,btn){
-  if(locked)return;
-  const cur=S.queue[0];
-  if(i===cur){
-    locked=true;btn.classList.add('right');
-    const first=S.tries===0&&!S.done.includes(cur);
-    if(!S.done.includes(cur))S.done.push(cur);
-    S.queue.shift();
-    if(first){S.stars++;S.streak++}else{S.streak=0;if(!S.requeued.includes(cur)){S.requeued.push(cur);S.queue.push(cur)}}
-    progress();anim('dance');
-    if(STREAK[S.streak]){bubble(STREAK[S.streak]);fanfare();burst(18)}
-    else{bubble(pickOne(first?PRAISE:AFTER));yay();burst(first?10:6)}
-    setTimeout(()=>say(W[cur][0],.85),350);
-    setTimeout(()=>ask(true),1900);
-  }else{
-    S.tries++;if(!S.missed.includes(cur))S.missed.push(cur);S.streak=0;
-    btn.classList.add('wrong');btn.disabled=true;soft();anim('oops');
-    bubble(S.tries>=2?"הנה רמז קטן, את מצליחה!":pickOne(OOPS));
-    if(S.tries>=2)$('hint').hidden=false;
-    setTimeout(()=>say(W[cur][0],.7),650);
-  }
-}
-function finish(){
-  show('end');
-  const r=S.stars/S.total;
-  $('endTitle').textContent=r===1?"הופעה מושלמת!":r>=.7?"איזו הופעה מדהימה!":"כל הכבוד על ההתאמצות!";
-  $('endWho').textContent=(S.name?S.name+', ':'')+(r===1?"את כוכבת המילים!":"את כוכבת אמיתית, וכל הופעה משפרת!");
-  $('endStars').textContent=S.stars+' כוכבים';
-  const m=S.missed;$('practice').hidden=!m.length;$('redo').hidden=!m.length;
-  $('missList').innerHTML='';m.forEach(i=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=W[i][0];const s=document.createElement('span');s.textContent=W[i][1];li.append(b,s);$('missList').appendChild(li)});
-  fanfare();say(r===1?"Amazing! You are a superstar!":"Great job! You are a star!",.9);
-  const fx=document.createElement('div');fx.style.cssText='position:fixed;inset:0;pointer-events:none';document.body.appendChild(fx);burst(30,fx);setTimeout(()=>fx.remove(),2600);
-}
-
-$('go10').onclick=()=>begin(rnd(W.map((_,i)=>i)).slice(0,10));
-$('goAll').onclick=()=>begin(rnd(W.map((_,i)=>i)));
-
-/* ---------- word lists ---------- */
-const BUILT=(Array.isArray(window.WORD_LISTS)?window.WORD_LISTS:[]).map((l,i)=>({id:'b'+i,name:String(l.name||('רשימה '+(i+1))),words:(l.words||[]).filter(p=>Array.isArray(p)&&p[0]&&p[1]).map(p=>[String(p[0]).trim(),String(p[1]).trim()]),builtin:true}));
-let custom=[];
-try{custom=JSON.parse(localStorage.getItem('ws-lists')||'[]');if(!Array.isArray(custom))custom=[]}catch(e){custom=[]}
-const saveCustom=()=>{try{localStorage.setItem('ws-lists',JSON.stringify(custom))}catch(e){}};
-const all=()=>BUILT.concat(custom);
-let selId='';try{selId=localStorage.getItem('ws-sel')||''}catch(e){}
-const HEB=/[\u0590-\u05FF]/;
-function parse(txt){
-  const out=[],bad=[];
-  txt.split(/\r?\n/).forEach(l=>{
-    l=l.replace(/^\s*\d+[.)]\s*/,'').trim();if(!l)return;
-    const m=l.match(/^(.+?)\s+[-–—=:]\s+(.+)$/)||l.match(/^(.+?)\s*[–—=:\t]\s*(.+)$/)||l.match(/^(.+?)\s*-\s*(.+)$/);
-    if(!m){bad.push(l);return}
-    let a=m[1].trim(),b=m[2].trim();
-    if(HEB.test(a)&&!HEB.test(b))[a,b]=[b,a];
-    out.push([a,b]);
-  });
-  return{out,bad};
-}
-const distinct=ws=>new Set(ws.map(p=>p[1])).size;
-function fillSel(){
-  const sel=$('listSel'),L=all();
-  if(!L.find(l=>l.id===selId))selId=L[0]?L[0].id:'';
-  sel.innerHTML='';
-  L.forEach(l=>{const o=document.createElement('option');o.value=l.id;o.textContent=l.name+' ('+l.words.length+')';sel.appendChild(o)});
-  sel.value=selId;useList();
-}
-function useList(){
-  const l=all().find(x=>x.id===selId);W=l?l.words:[];
-  try{localStorage.setItem('ws-sel',selId)}catch(e){}
-  const ok=distinct(W)>=4;
-  $('go10').hidden=!ok||W.length<=10;$('goAll').hidden=!ok;
-  $('goAll').textContent=W.length<=10?'בואי נתחיל! · '+W.length+' מילים':'הופעה גדולה · כל '+W.length+' המילים';
-  $('listMsg').hidden=ok;
-  $('listMsg').textContent=W.length?'ברשימה הזאת יש פחות מ־4 מילים שונות. הוסיפו עוד מילים ב"רשימות מילים".':'אין עדיין רשימת מילים. לחצו על "רשימות מילים" כדי להוסיף.';
-}
-$('listSel').onchange=e=>{selId=e.target.value;useList()};
-
-let editId=null,delArmed=false;
-function openEdit(blank){
-  const l=blank?null:all().find(x=>x.id===selId);
-  editId=l&&!l.builtin?l.id:null;
-  $('lname').value=l?(l.builtin?l.name+' – עותק':l.name):'';
-  $('ltext').value=l?l.words.map(p=>p[0]+' - '+p[1]).join('\n'):'';
-  $('ldel').hidden=!editId;$('ldel').textContent='מחיקת הרשימה';delArmed=false;
-  $('shareBox').hidden=true;
-  showParse();show('edit');
-}
-function showParse(){
-  const {out,bad}=parse($('ltext').value);
-  let h='נמצאו <b>'+out.length+'</b> מילים.';
-  if(out.length&&distinct(out)<4)h+=' צריך לפחות 4 מילים כדי לשחק.';
-  if(bad.length)h+=' שורות שלא הבנתי (חסר מקף?): '+bad.slice(0,3).map(x=>esc(x)).join(' · ')+(bad.length>3?' …':'');
-  $('parseMsg').innerHTML=h;
-}
+/* להוספת משחק: מוסיפים שורה כאן ותיקייה עם index.html באותו שם */
+const GAMES=[
+  {dir:'kochevet-hamilim',title:'כוכבת המילים',desc:'שומעים מילה באנגלית ובוחרים את הפירוש בעברית',color:'var(--pink)',icon:'mic'}
+];
+const ICONS={
+  mic:'<svg viewBox="0 0 48 48"><rect x="17" y="4" width="14" height="24" rx="7" fill="#fff"/><path d="M11 22a13 13 0 0026 0M24 35v8M16 43h16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  star:'<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#fff"/></svg>'
+};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-$('ltext').oninput=showParse;
-$('manage').onclick=()=>openEdit(false);
-$('lnew').onclick=()=>openEdit(true);
-$('lback').onclick=()=>show('start');
-$('lsave').onclick=()=>{
-  const {out}=parse($('ltext').value);
-  if(!out.length){$('parseMsg').innerHTML='<b>אין מילים לשמור.</b> כתבו מילה בכל שורה, למשל: dog - כלב';return}
-  const name=$('lname').value.trim()||'רשימה חדשה';
-  if(editId){const l=custom.find(x=>x.id===editId);l.name=name;l.words=out}
-  else{editId='c'+Date.now();custom.push({id:editId,name,words:out})}
-  saveCustom();selId=editId;fillSel();show('start');
-};
-$('ldel').onclick=()=>{
-  if(!delArmed){delArmed=true;$('ldel').textContent='בטוח? לחצו שוב למחיקה';return}
-  custom=custom.filter(x=>x.id!==editId);saveCustom();selId='';fillSel();show('start');
-};
-const b64e=s=>{const b=new TextEncoder().encode(s);let t='';b.forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const b64d=s=>{const t=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(t,c=>c.charCodeAt(0)))};
-$('lshare').onclick=async()=>{
-  const {out}=parse($('ltext').value);if(!out.length)return;
-  const link=location.href.split('#')[0]+'#list='+b64e(JSON.stringify({n:$('lname').value.trim()||'רשימה',w:out}));
-  const box=$('shareBox');box.value=link;box.hidden=false;box.select();
-  try{await navigator.clipboard.writeText(link);$('lshare').textContent='הקישור הועתק!'}catch(e){$('lshare').textContent='העתיקו את הקישור מהתיבה'}
-  setTimeout(()=>$('lshare').textContent='קישור לרשימה, למכשיר אחר',2500);
-};
-/* list arriving in a link */
-if(location.hash.startsWith('#list=')){
-  try{
-    const d=JSON.parse(b64d(location.hash.slice(6)));
-    const words=(d.w||[]).filter(p=>Array.isArray(p)&&p[0]&&p[1]).map(p=>[String(p[0]),String(p[1])]);
-    if(words.length){
-      const name=String(d.n||'רשימה מקישור');
-      let l=custom.find(x=>x.name===name);
-      if(l)l.words=words;else{l={id:'c'+Date.now(),name,words};custom.push(l)}
-      saveCustom();selId=l.id;
-    }
-  }catch(e){}
-  try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}
-}
-fillSel();
-$('say').onclick=()=>say(W[S.queue[0]][0]);
-$('play').onclick=()=>say(W[S.queue[0]][0]);
-$('slow').onclick=()=>say(W[S.queue[0]][0],.5);
-$('hintBtn').onclick=()=>{$('hint').hidden=false;say(W[S.queue[0]][0],.7)};
-$('again').onclick=()=>begin(rnd(S.last));
-$('redo').onclick=()=>begin(rnd(S.missed));
-$('home').onclick=()=>show('start');
-if(!hasTTS){document.querySelector('.listen').hidden=true;$('play').hidden=true;$('noVoice').hidden=false;$('volTip').hidden=true}
-
+document.getElementById('grid').innerHTML=GAMES.map(g=>`<a class="card" href="${esc(g.dir)}/" style="--c:${esc(g.color)}"><span class="icon">${ICONS[g.icon]||ICONS.star}</span><span><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p></span></a>`).join('')
+ +`<div class="card soon"><span class="icon">${ICONS.star}</span><span><h2>בקרוב…</h2><p>עוד משחקים בדרך</p></span></div>`;
 }
 </script>
 </body>
